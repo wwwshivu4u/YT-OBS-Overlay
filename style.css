@@ -1,0 +1,494 @@
+        /* --- RESET & RETRO VARIABLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --neon-pink: #ff0055;
+            --neon-cyan: #00ffff;
+            --bg-dark: #0b001a;
+            --panel-bg: rgba(11, 0, 26, 0.85);
+        }
+
+        body,
+        html {
+            width: 1920px;
+            height: 1080px;
+            font-family: 'Press Start 2P', monospace;
+            background-color: transparent;
+            color: #ffffff;
+            overflow: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- GLOBAL ANIMATIONS & OVERLAYS --- */
+        /* CRT Scanline effect */
+        body::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 99;
+            background-size: 100% 4px, 6px 100%;
+            pointer-events: none;
+        }
+
+        /* Retro Scrolling Grid Animation */
+        @keyframes scrollGrid {
+            0% {
+                background-position: 0 0;
+            }
+
+            100% {
+                background-position: 0 80px;
+            }
+        }
+
+        .retro-grid {
+            background-color: var(--bg-dark);
+            background-image:
+                linear-gradient(transparent 78px, var(--neon-pink) 78px, var(--neon-pink) 80px, transparent 80px),
+                linear-gradient(90deg, transparent 78px, var(--neon-pink) 78px, var(--neon-pink) 80px, transparent 80px);
+            background-size: 80px 80px;
+            animation: scrollGrid 3s linear infinite;
+        }
+
+        /* Text Flicker Animation */
+        @keyframes textFlicker {
+
+            0%,
+            18%,
+            22%,
+            25%,
+            53%,
+            57%,
+            100% {
+                text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan);
+            }
+
+            20%,
+            24%,
+            55% {
+                text-shadow: none;
+            }
+        }
+
+        .flicker {
+            animation: textFlicker 4s infinite alternate;
+        }
+
+        /* Chromatic Aberration/Glitch Text effect */
+        @keyframes glitchText {
+            0% {
+                text-shadow: 3px 2px 0px var(--neon-pink), -3px -2px 0px var(--neon-cyan);
+            }
+
+            49% {
+                text-shadow: 3px 2px 0px var(--neon-pink), -3px -2px 0px var(--neon-cyan);
+            }
+
+            50% {
+                text-shadow: -3px 2px 0px var(--neon-pink), 3px -2px 0px var(--neon-cyan);
+            }
+
+            99% {
+                text-shadow: -3px 2px 0px var(--neon-pink), 3px -2px 0px var(--neon-cyan);
+            }
+
+            100% {
+                text-shadow: 3px 2px 0px var(--neon-pink), -3px -2px 0px var(--neon-cyan);
+            }
+        }
+
+        .glitch {
+            animation: glitchText 0.8s steps(2) infinite;
+        }
+
+        /* --- SCREEN MANAGEMENT --- */
+        .screen {
+            display: none;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            box-sizing: border-box;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        /* --- SCREEN 1: STREAM STARTING --- */
+        #screen-starting {
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #screen-starting h1 {
+            font-size: 3.5rem;
+            color: var(--neon-cyan);
+            margin-bottom: 40px;
+        }
+
+        #screen-starting p {
+            font-size: 1.2rem;
+            color: #fff;
+            letter-spacing: 2px;
+        }
+
+        /* --- SCREEN 2: BE RIGHT BACK --- */
+        #screen-brb {
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #screen-brb h1 {
+            font-size: 4.5rem;
+            color: #ffffff;
+            letter-spacing: 4px;
+        }
+
+        #screen-brb p {
+            font-size: 1.5rem;
+            margin-top: 30px;
+            color: var(--neon-cyan);
+        }
+
+        /* --- SCREEN 3: TALKING / JUST CHATTING REMOVED --- */
+
+        /* --- SCREEN 4: GAMEPLAY OVERLAY (HUD) --- */
+        #screen-gaming {
+            background: transparent;
+            justify-content: flex-start;
+            align-items: flex-end;
+            padding: 50px;
+            pointer-events: none;
+            gap: 30px;
+        }
+
+        .hud-element {
+            background: var(--panel-bg);
+            border: 4px solid var(--neon-cyan);
+            padding: 20px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            min-width: 280px;
+        }
+
+        .hud-label {
+            color: var(--neon-pink);
+            margin-bottom: 8px;
+            font-size: 0.7rem;
+        }
+
+        .live-indicator {
+            position: absolute;
+            top: 50px;
+            left: 50px;
+            background: var(--neon-pink);
+            border: 3px solid #ffffff;
+            padding: 12px 24px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 0 15px rgba(255, 0, 85, 0.5);
+            z-index: 10;
+        }
+
+        @keyframes blink {
+
+            0%,
+            49% {
+                background-color: #fff;
+            }
+
+            50%,
+            100% {
+                background-color: transparent;
+            }
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            background-color: white;
+            animation: blink 1s step-end infinite;
+        }
+
+        /* --- SUBSCRIBER ALERT SYSTEM --- */
+        #subscriber-alert {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 1920px;
+            height: 1080px;
+            background: rgba(11, 0, 26, 0.75);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        #subscriber-alert.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .sub-alert-content {
+            background: rgba(11, 0, 26, 0.95);
+            border: 8px solid var(--neon-pink);
+            box-shadow: 0 0 30px var(--neon-pink), inset 0 0 20px var(--neon-pink);
+            padding: 55px 85px;
+            text-align: center;
+            transform: scale(0.7) rotate(-5deg);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        #subscriber-alert.active .sub-alert-content {
+            transform: scale(1) rotate(0deg);
+            animation: pulseGlow 2s infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% {
+                box-shadow: 0 0 30px var(--neon-pink), inset 0 0 20px var(--neon-pink);
+                border-color: var(--neon-pink);
+            }
+
+            100% {
+                box-shadow: 0 0 50px var(--neon-cyan), inset 0 0 30px var(--neon-cyan);
+                border-color: var(--neon-cyan);
+            }
+        }
+
+        .sub-alert-header {
+            font-size: 2rem;
+            color: #ffffff;
+            letter-spacing: 4px;
+            text-shadow: 0 0 10px #ffffff;
+            animation: subFlicker 1.5s infinite;
+        }
+
+        @keyframes subFlicker {
+
+            0%,
+            19%,
+            21%,
+            23%,
+            25%,
+            54%,
+            56%,
+            100% {
+                opacity: 1;
+            }
+
+            20%,
+            24%,
+            55% {
+                opacity: 0.5;
+            }
+        }
+
+        .sub-alert-name {
+            font-size: 3rem;
+            color: var(--neon-cyan);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 0 15px var(--neon-cyan);
+            animation: alertTextGlitch 0.4s infinite;
+            margin: 10px 0;
+        }
+
+        @keyframes alertTextGlitch {
+            0% {
+                transform: translate(0);
+                text-shadow: 3px 2px 0px var(--neon-pink), -3px -2px 0px var(--neon-cyan);
+            }
+
+            20% {
+                transform: translate(-2px, 2px);
+                text-shadow: -3px -2px 0px var(--neon-pink), 3px 2px 0px var(--neon-cyan);
+            }
+
+            40% {
+                transform: translate(-2px, -2px);
+                text-shadow: 2px -3px 0px var(--neon-pink), -2px 3px 0px var(--neon-cyan);
+            }
+
+            60% {
+                transform: translate(2px, 2px);
+                text-shadow: 3px -1px 0px var(--neon-pink), -3px 1px 0px var(--neon-cyan);
+            }
+
+            80% {
+                transform: translate(2px, -2px);
+                text-shadow: -1px 3px 0px var(--neon-pink), 1px -3px 0px var(--neon-cyan);
+            }
+
+            100% {
+                transform: translate(0);
+                text-shadow: 3px 2px 0px var(--neon-pink), -3px -2px 0px var(--neon-cyan);
+            }
+        }
+
+        .sub-alert-welcome {
+            font-size: 1.2rem;
+            color: #ffffff;
+            letter-spacing: 2px;
+            opacity: 0.8;
+        }
+
+        .sub-alert-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            background: radial-gradient(circle, rgba(255, 0, 85, 0.15) 0%, transparent 70%);
+        }
+
+        /* --- CHIPTUNE RADIO CORNER MUSIC WIDGET --- */
+        .music-card {
+            position: absolute;
+            bottom: 50px;
+            right: 50px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: var(--panel-bg);
+            border: 4px solid var(--neon-pink);
+            box-shadow: 0 0 20px rgba(255, 0, 85, 0.4), inset 0 0 10px rgba(255, 0, 85, 0.2);
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Press Start 2P', monospace;
+            z-index: 100;
+            width: 380px;
+            height: 130px;
+            box-sizing: border-box;
+            animation: pulseCard 3s infinite alternate;
+        }
+
+        @keyframes pulseCard {
+            0% {
+                box-shadow: 0 0 15px rgba(255, 0, 85, 0.3), inset 0 0 10px rgba(255, 0, 85, 0.2);
+                border-color: var(--neon-pink);
+            }
+
+            100% {
+                box-shadow: 0 0 25px rgba(0, 255, 255, 0.4), inset 0 0 15px rgba(0, 255, 255, 0.2);
+                border-color: var(--neon-cyan);
+            }
+        }
+
+        .music-art {
+            width: 90px;
+            height: 90px;
+            border: 2px solid #ffffff;
+            border-radius: 2px;
+            object-fit: cover;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+        }
+
+        .music-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 8px;
+            color: #ffffff;
+            flex-grow: 1;
+            overflow: hidden;
+        }
+
+        .music-now-playing {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--neon-cyan);
+            font-size: 0.6rem;
+            letter-spacing: 1px;
+            text-shadow: 0 0 5px var(--neon-cyan);
+            margin-bottom: 2px;
+        }
+
+        .speaker-icon {
+            color: var(--neon-cyan);
+            filter: drop-shadow(0 0 3px var(--neon-cyan));
+        }
+
+        .speaker-icon.animating {
+            animation: pulseSpeaker 0.6s infinite alternate;
+        }
+
+        @keyframes pulseSpeaker {
+            0% {
+                transform: scale(0.9);
+            }
+
+            100% {
+                transform: scale(1.15);
+            }
+        }
+
+        .music-detail {
+            font-size: 0.55rem;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-shadow: 0 0 3px rgba(255, 255, 255, 0.5);
+        }
+
+        #music-genre {
+            color: #ffffff;
+        }
+
+        #music-bpm {
+            color: #dddddd;
+        }
+
+        #music-key {
+            color: #aaaaaa;
+        }
+
+        /* Click to enable audio overlay */
+        .audio-unlock-overlay {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 0, 85, 0.9);
+            border: 2px solid #ffffff;
+            padding: 8px 12px;
+            font-size: 0.6rem;
+            color: #ffffff;
+            border-radius: 4px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            z-index: 200;
+            pointer-events: none;
+            display: none;
+            letter-spacing: 0.5px;
+        }

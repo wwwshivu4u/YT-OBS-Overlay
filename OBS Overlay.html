@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Stream Overlay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="screen-starting" class="screen retro-grid">
+        <div class="live-indicator">
+            <div class="dot"></div> LIVE: <span class="viewer-count">00</span>
+        </div>
+        <h1 class="flicker">STARTING SOON</h1>
+        <p id="starting-text">> READY: PLAYER ONE...</p>
+    </div>
+
+    <div id="screen-brb" class="screen retro-grid">
+        <div class="live-indicator">
+            <div class="dot"></div> LIVE: <span class="viewer-count">00</span>
+        </div>
+
+        <div class="audio-unlock-overlay" id="audio-unlock-tip">
+            [ CLICK PAGE TO PLAY RETRO RADIO ]
+        </div>
+
+        <h1 class="glitch">GAME PAUSED</h1>
+        <p class="flicker">BE RIGHT BACK!</p>
+
+        <!-- Automated Chiptune Radio Widget -->
+        <div class="music-card">
+            <img id="music-artwork" src="art_gaming.png" alt="8-Bit Art" class="music-art">
+            <div class="music-info">
+                <div class="music-now-playing">
+                    <svg class="speaker-icon" id="speaker-svg" viewBox="0 0 24 24" width="20" height="20">
+                        <path fill="currentColor"
+                            d="M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.85 14,18.71V20.77C18.01,19.86 21,16.28 21,12C21,7.72 18.01,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16C15.5,15.29 16.5,13.77 16.5,12M3,9V15H7L12,20V4L7,9H3Z" />
+                    </svg>
+                    <span>NOW PLAYING</span>
+                </div>
+                <div class="music-detail" id="music-genre">GENRE: LOADING...</div>
+                <div class="music-detail" id="music-bpm">TEMPO: -- BPM</div>
+                <div class="music-detail" id="music-key">KEY: --</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Talking Screen Removed -->
+
+    <div id="screen-gaming" class="screen">
+        <div class="live-indicator">
+            <div class="dot"></div> LIVE: <span class="viewer-count">00</span>
+        </div>
+
+        <div class="hud-element">
+            <div class="hud-label">YT SUBSCRIBERS</div>
+            <span id="yt-subs">LOADING...</span>
+        </div>
+
+        <div class="hud-element" style="border-color: var(--neon-pink);">
+            <div class="hud-label" style="color: var(--neon-cyan);">CHANNEL VIEWS</div>
+            <span id="yt-views">LOADING...</span>
+        </div>
+    </div>
+
+    <!-- New Subscriber Alert Overlay -->
+    <div id="subscriber-alert">
+        <div class="sub-alert-content">
+            <div class="sub-alert-header">NEW SUB!</div>
+            <div class="sub-alert-name" id="sub-alert-name">GLITCH_MASTER</div>
+            <div class="sub-alert-welcome">HAS JUST SUBSCRIBED! THANK YOU!</div>
+            <div class="sub-alert-particles"></div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
